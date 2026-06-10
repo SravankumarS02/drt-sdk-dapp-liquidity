@@ -1,4 +1,4 @@
-import { mxClsx } from '../../utils/mxClsx';
+import { drtClsx } from '../../utils/drtClsx';
 import { TrimAddress } from '../TrimAddress';
 
 export const AccountAddress = ({
@@ -12,11 +12,11 @@ export const AccountAddress = ({
   showTag?: boolean;
   className?: string;
 }) => {
-  const heroTag = username ? `@${username.replace('.elrond', '')}` : undefined;
+  const heroTag = username ? `@${username.replace('.numbat', '')}` : undefined;
 
   return (
     <div
-      className={mxClsx(
+      className={drtClsx(
         'liq-flex liq-min-w-0 liq-flex-grow liq-overflow-hidden liq-leading-none liq-max-w-[10rem]',
         className
       )}
@@ -24,12 +24,12 @@ export const AccountAddress = ({
       {heroTag && showTag ? (
         <div
           className="liq-truncate liq-text-left liq-text-neutral-100 uppercase"
-          data-testid="mx-address"
+          data-testid="drt-address"
         >
           {heroTag}
         </div>
       ) : (
-        <TrimAddress address={address} data-testid="mx-address" />
+        <TrimAddress address={address} data-testid="drt-address" />
       )}
     </div>
   );

@@ -1,25 +1,25 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { ChainSelect } from './ChainSelect/ChainSelect';
 import { TokenList } from './TokenList';
-import { MVX_CHAIN_IDS } from '../../../../constants';
+import { DRT_CHAIN_IDS } from '../../../../constants';
 import { ChainDTO } from '../../../../dto/Chain.dto';
 import { getDisplayName } from '../../../../helpers/getDisplayName';
 import { TokenType } from '../../../../types/token';
 import { ALL_NETWORK_ID } from '../../../constants';
-import { MxSearch } from '../../base/MxSearch';
+import { DrtSearch } from '../../base/DrtSearch';
 
 export const SelectContent = ({
   onSelect,
   tokens = [],
   chains = [],
-  isMvxSelector = false,
+  isDrtSelector = false,
   areChainsLoading,
   selectedToken
 }: {
   onSelect: (token: TokenType) => void;
   tokens: TokenType[];
   chains: ChainDTO[];
-  isMvxSelector?: boolean;
+  isDrtSelector?: boolean;
   areChainsLoading?: boolean;
   selectedToken?: TokenType;
 }) => {
@@ -27,35 +27,35 @@ export const SelectContent = ({
   const [selected, setSelected] = useState(selectedToken);
   const searchPatternRef = useRef<string>('');
 
-  // Filter chains based on isMvxSelector
+  // Filter chains based on isDrtSelector
   const availableChains = useMemo(() => {
-    if (isMvxSelector) {
+    if (isDrtSelector) {
       return chains.filter((chain) =>
-        MVX_CHAIN_IDS.includes(chain.chainId.toString())
+        DRT_CHAIN_IDS.includes(chain.chainId.toString())
       );
     }
     return chains.filter(
-      (chain) => !MVX_CHAIN_IDS.includes(chain.chainId.toString())
+      (chain) => !DRT_CHAIN_IDS.includes(chain.chainId.toString())
     );
-  }, [chains, isMvxSelector]);
+  }, [chains, isDrtSelector]);
 
   // Get the default chain ID based on available chains and tokens
   const defaultChainId = useMemo(() => {
-    if (isMvxSelector) {
-      // For MVX selector, find the first MVX chain that has tokens
-      const mvxChainWithTokens = availableChains.find((chain) =>
+    if (isDrtSelector) {
+      // For DRT selector, find the first DRT chain that has tokens
+      const drtChainWithTokens = availableChains.find((chain) =>
         tokens.some(
           (token) => token.chainId.toString() === chain.chainId.toString()
         )
       );
       return (
-        mvxChainWithTokens?.chainId.toString() ??
+        drtChainWithTokens?.chainId.toString() ??
         availableChains[0]?.chainId.toString() ??
         ALL_NETWORK_ID
       );
     }
     return ALL_NETWORK_ID;
-  }, [availableChains, tokens, isMvxSelector]);
+  }, [availableChains, tokens, isDrtSelector]);
 
   const [selectedChainId, setSelectedChainId] = useState(defaultChainId);
 
@@ -129,15 +129,15 @@ export const SelectContent = ({
     <div className="liq-relative liq-flex liq-max-w-full liq-flex-col liq-rounded-none liq-p-0 !liq-max-h-[22rem]">
       <div className="liq-flex liq-flex-col liq-gap-3 liq-rounded-t-2xl liq-p-2">
         <div className="liq-flex liq-gap-2">
-          <MxSearch
+          <DrtSearch
             inputClassName="!liq-bg-neutral-750 liq-border liq-border-neutral-750"
             placeholder="Search token"
             onChange={handleSearch}
           />
-          {!isMvxSelector && (
+          {!isDrtSelector && (
             <ChainSelect
               chains={availableChains}
-              ignoreAllChains={isMvxSelector}
+              ignoreAllChains={isDrtSelector}
               selectedChainId={selectedChainId}
               onChange={(chainId) => {
                 setSelectedChainId(chainId);

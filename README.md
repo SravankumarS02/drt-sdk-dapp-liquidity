@@ -1,13 +1,13 @@
-# @multiversx/sdk-dapp-liquidity
+# @dharitricore/sdk-dapp-liquidity
 
 ## Overview
 
-A complete toolkit for bridging assets between MultiversX, Ethereum, and BNB Chain.
+A complete toolkit for bridging assets between DharitrI, Ethereum, and BNB Chain.
 
 ## Installation
 
 ```bash
-npm install @multiversx/mx-sdk-dapp-liquidity
+npm install @dharitricore/drt-sdk-dapp-liquidity
 ```
 
 ## Commands
@@ -63,11 +63,11 @@ yarn publish-package-next
 ## Usage
 
 ```css
-@import 'node_modules/@multiversx/sdk-dapp-liquidity/style.css';
+@import 'node_modules/@dharitricore/sdk-dapp-liquidity/style.css';
 ```
 
 ```tsx
-import { init, Web3AppProvider, AppKitNetwork, BridgeForm, TransactionToastContainer } from '@multiversx/sdk-dapp-liquidity';
+import { init, Web3AppProvider, AppKitNetwork, BridgeForm, TransactionToastContainer } from '@dharitricore/sdk-dapp-liquidity';
 
 const metadata = {
   name: 'AppName',
@@ -106,7 +106,7 @@ const provider = init({
     ssr: true,
   },
   /**
-   * Accepted chain IDs. The chains with ids [31, 44, 54] will be ignored as these are mapped to the mvx networks as [1, D, T]
+   * Accepted chain IDs. The chains with ids [31, 44, 54] will be ignored as these are mapped to the drt networks as [1, D, T]
    */
   acceptedChainIDs: ["97", "4002"],
   /**
@@ -120,39 +120,39 @@ const provider = init({
   /**
    * Liquidity API URL
    */
-  apiURL: "https://devnet-tools.multiversx.com/liquidity-sdk",
+  apiURL: "https://devnet-tools.dharitri.org/liquidity-sdk",
   /**
    * Bridge URL. This is used to redirect the user to the bridge status page for tracking transactions (history). Will be removed in the next major release.
    */
-  bridgeURL: "https://devnet-bridge.multiversx.com",
+  bridgeURL: "https://devnet-bridge.dharitri.org",
   /**
-   * MultiversX API URL
+   * DharitrI API URL
    */
-  mvxApiURL: "https://devnet-api.multiversx.com",
+  drtApiURL: "https://devnet-api.dharitri.org",
   /**
-   * MultiversX Explorer URL
+   * DharitrI Explorer URL
    */
-  mvxExplorerAddress: "https://devnet-explorer.multiversx.com",
+  drtExplorerAddress: "https://devnet-explorer.dharitri.org",
   /**
-   * MultiversX Chain ID
+   * DharitrI Chain ID
    * Possible options 31 | 44 | 54 which are mapped to 1 | D | T
    */
-  mvxChainId: "44",
+  drtChainId: "44",
 });
 
 const App = () => {
   const [showHistory, setShowHistory] = useState(false);
   
-  const mvxAccount = useGetAccount();
+  const drtAccount = useGetAccount();
   const evmAccount = useAccount();
   const nativeAuthToken = useGetNativeAuthToken();
 
-  const onConnectToMvx = async () => {
-    // Login to MultiversX
+  const onConnectToDrt = async () => {
+    // Login to DharitrI
   }
     
-  const onDisconnectFromMvx = async () => {
-    // Logout from MultiversX
+  const onDisconnectFromDrt = async () => {
+    // Logout from DharitrI
   }
   
   const onHistoryClose = () => {
@@ -163,9 +163,9 @@ const App = () => {
     // Wrap your app with Web3AppProvider to enable multi-chain connections
     <Web3AppProvider appKit={provider.appKit} config={provider.config} options={provider.options} nativeAuthToken={nativeAuthToken}>
       <BridgeForm
-        mvxChainId={"44"}
-        mvxAddress={mvxAccount?.address}
-        username={mvxAccount?.username}
+        drtChainId={"44"}
+        drtAddress={drtAccount?.address}
+        username={drtAccount?.username}
         callbackRoute={"/deposit"}
         showHistory={showHistory}
         onSuccessfullySentTransaction={(txHashes) => {
@@ -175,8 +175,8 @@ const App = () => {
           // DO SOMETHING
         }}
         onHistoryClose={onHistoryClose}
-        onMvxConnect={onConnectToMvx}
-        onMvxDisconnect={onDisconnectFromMvx}
+        onDrtConnect={onConnectToDrt}
+        onDrtDisconnect={onDisconnectFromDrt}
       />
       <TransactionToastContainer theme="colored" />
     </Web3AppProvider>

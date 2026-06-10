@@ -9,7 +9,7 @@ import {
 import type { Config, CreateConfigParameters } from '@wagmi/core';
 import * as viemNetworks from 'viem/chains';
 import { isMobileInjectedDappBrowser } from './isMobileInjectedDappBrowser';
-import { MVX_CHAIN_IDS } from '../../constants';
+import { DRT_CHAIN_IDS } from '../../constants';
 import { InMemoryStore } from '../../store/inMemoryStore';
 import { SuiAdapter } from '../adapters/SuiAdapter';
 
@@ -77,9 +77,9 @@ export type InitOptions = {
   acceptedConnectorsIDs?: string[];
   apiURL: string;
   bridgeURL: string;
-  mvxApiURL: string;
-  mvxExplorerAddress: string;
-  mvxChainId: '31' | '44' | '54';
+  drtApiURL: string;
+  drtExplorerAddress: string;
+  drtChainId: '31' | '44' | '54';
   suiEnvironment?: 'mainnet' | 'testnet' | 'devnet';
   suiFeaturedWalletIds?: string[];
   expectedSuiAddress?: string;
@@ -102,9 +102,9 @@ export async function init(options: InitOptions): Promise<{
   const store = InMemoryStore.getInstance();
   store.setItem('apiURL', options.apiURL);
   store.setItem('bridgeURL', options.bridgeURL);
-  store.setItem('mvxApiURL', options.mvxApiURL);
-  store.setItem('mvxExplorerAddress', options.mvxExplorerAddress);
-  store.setItem('mvxChainId', options.mvxChainId);
+  store.setItem('drtApiURL', options.drtApiURL);
+  store.setItem('drtExplorerAddress', options.drtExplorerAddress);
+  store.setItem('drtChainId', options.drtChainId);
 
   const networks = { ...viemNetworks };
 
@@ -112,7 +112,7 @@ export async function init(options: InitOptions): Promise<{
     .filter(
       (chain) =>
         options.acceptedChainIDs.includes(chain.id.toString()) &&
-        !MVX_CHAIN_IDS.includes(chain.id.toString())
+        !DRT_CHAIN_IDS.includes(chain.id.toString())
     )
     .map((network) => network) as AppKitNetwork[];
 
@@ -156,7 +156,7 @@ export async function init(options: InitOptions): Promise<{
   }
 
   // Do not call UniversalProvider.init() here — AppKit creates the shared provider
-  // internally. A second init was racing MVx sdk-dapp WC + Reown session storage.
+  // internally. A second init was racing DRt sdk-dapp WC + Reown session storage.
   const appKit = createAppKit({
     ...options.appKitOptions,
     adapters,

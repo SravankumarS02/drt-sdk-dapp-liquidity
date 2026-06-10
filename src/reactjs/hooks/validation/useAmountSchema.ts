@@ -3,12 +3,12 @@ import { useTestHasEnoughFunds } from './useTestHasEnoughFunds';
 import { useTestIsConnected } from './useTestIsConnected';
 
 export const useAmountSchema = ({
-  isMvxConnected
+  isDrtConnected
 }: {
-  isMvxConnected: boolean;
+  isDrtConnected: boolean;
 }) => {
   const testHasEnoughFunds = useTestHasEnoughFunds();
-  const testIsConnected = useTestIsConnected({ isMvxConnected });
+  const testIsConnected = useTestIsConnected({ isDrtConnected });
 
   const testStartDot = (value?: string) => !value?.startsWith('.');
   const testEndDot = (value?: string) => !value?.endsWith('.');

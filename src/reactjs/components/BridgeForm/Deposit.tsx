@@ -1,6 +1,6 @@
 import { faSpinner } from '@fortawesome/free-solid-svg-icons/faSpinner';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { formatAmount } from '@multiversx/sdk-dapp-utils/out/helpers/formatAmount';
+import { formatAmount } from '@sravankumar02/sdk-dapp-utils/out/helpers/formatAmount';
 import { useAppKitNetwork } from '@reown/appkit/react';
 import { waitForTransactionReceipt } from '@wagmi/core';
 import { AxiosError } from 'axios';
@@ -9,7 +9,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { toast } from 'react-toastify';
 import { useBridgeTokenSelection } from './hooks/useBridgeTokenSelection';
 import { resolveSigningChainType } from './utils/bridgeFormHelpers';
-import { MVX_CHAIN_IDS } from '../../../constants';
+import { DRT_CHAIN_IDS } from '../../../constants';
 import { getApiURL, safeImageUrl } from '../../../helpers';
 import { ChainType } from '../../../types/chainType';
 import { ProviderType } from '../../../types/providerType';
@@ -33,23 +33,23 @@ import { useSendTransactions } from '../../hooks/useSendTransactions';
 import { useSignTransaction } from '../../hooks/useSignTransaction';
 import { useInvalidateHistoryQuery } from '../../queries/useGetHistory.query';
 import { useGetRateMutation } from '../../queries/useGetRate.mutation';
-import { mxClsx } from '../../utils/mxClsx';
+import { drtClsx } from '../../utils/drtClsx';
 import { AmountCard } from '../AmountCard';
 import { AmountInput } from '../AmountInput';
-import { MxButton } from '../base';
+import { DrtButton } from '../base';
 import { BridgeHistory } from '../BridgeHistory';
 import {
   BridgeAccountDisplay,
   BridgeConnectButton,
-  MvxAccountDisplay,
-  MvxConnectButton
+  DrtAccountDisplay,
+  DrtConnectButton
 } from '../Connect';
 import { ToggleDirection } from '../ToggleDirection/ToggleDirection';
 import { TokenSelector } from '../TokenSelector';
 
 interface BridgeFormProps {
-  mvxChainId: string;
-  mvxAddress?: string;
+  drtChainId: string;
+  drtAddress?: string;
   username?: string;
   callbackRoute?: string;
   firstTokenIdentifier?: string;
@@ -63,8 +63,8 @@ interface BridgeFormProps {
   onSuccessfullySentTransaction?: (txHashes?: string[]) => void;
   onFailedSentTransaction?: (message?: string) => void;
   onHistoryClose?: () => void;
-  onMvxConnect: () => void;
-  onMvxDisconnect?: () => void;
+  onDrtConnect: () => void;
+  onDrtDisconnect?: () => void;
   onNavigate?: (url: string, options?: object) => void;
   onChangeDirection: () => void;
 }
@@ -72,8 +72,8 @@ interface BridgeFormProps {
 let fetchRateInterval: ReturnType<typeof setInterval>;
 
 export const Deposit = ({
-  mvxChainId,
-  mvxAddress,
+  drtChainId,
+  drtAddress,
   username,
   callbackRoute = '/',
   firstTokenIdentifier,
@@ -86,8 +86,8 @@ export const Deposit = ({
   onSuccessfullySentTransaction,
   onFailedSentTransaction,
   onHistoryClose,
-  onMvxConnect,
-  onMvxDisconnect,
+  onDrtConnect,
+  onDrtDisconnect,
   onNavigate,
   onChangeDirection
 }: BridgeFormProps) => {
@@ -113,31 +113,31 @@ export const Deposit = ({
 
   const {
     evmTokensWithBalances,
-    mvxTokensWithBalances,
+    drtTokensWithBalances,
     isTokensLoading: tokensLoading,
     isLoadingEvmTokensBalances,
-    isLoadingMvxTokensBalances,
+    isLoadingDrtTokensBalances,
     chains = [],
     isChainsLoading
   } = useFetchBridgeData({
     refetchTrigger,
-    mvxAddress,
-    mvxApiURL: options.mvxApiURL
+    drtAddress,
+    drtApiURL: options.drtApiURL
   });
 
   const isTokensLoading =
     tokensLoading ||
     isLoadingEvmTokensBalances ||
-    isLoadingMvxTokensBalances ||
+    isLoadingDrtTokensBalances ||
     isChainsLoading;
 
   const activeChain = useMemo(() => {
     return sdkChains.find((chain) => sameBridgeApiChainId(chain.id, chainId));
   }, [chainId, sdkChains]);
 
-  const mvxChain = useMemo(() => {
+  const drtChain = useMemo(() => {
     return chains.find(
-      (chain) => chain.chainId.toString() === mvxChainId.toString()
+      (chain) => chain.chainId.toString() === drtChainId.toString()
     );
   }, [chainId, chains]);
 
@@ -183,7 +183,7 @@ export const Deposit = ({
     sdkChains,
     switchNetwork: handleSwitchNetwork,
     fromTokens: evmTokensWithBalances,
-    toTokens: mvxTokensWithBalances,
+    toTokens: drtTokensWithBalances,
     firstTokenIdentifier,
     secondTokenIdentifier,
     forcedDestinationTokenSymbol,
@@ -192,15 +192,15 @@ export const Deposit = ({
     onNavigate
   });
 
-  const isFirstTokenMvx = useMemo(() => {
+  const isFirstTokenDrt = useMemo(() => {
     return firstToken
-      ? MVX_CHAIN_IDS.includes(firstToken.chainId.toString())
+      ? DRT_CHAIN_IDS.includes(firstToken.chainId.toString())
       : false;
   }, [firstToken?.chainId]);
 
-  const isSecondTokenMvx = useMemo(() => {
+  const isSecondTokenDrt = useMemo(() => {
     return secondToken
-      ? MVX_CHAIN_IDS.includes(secondToken.chainId.toString())
+      ? DRT_CHAIN_IDS.includes(secondToken.chainId.toString())
       : false;
   }, [secondToken?.chainId]);
 
@@ -258,7 +258,7 @@ export const Deposit = ({
           amountIn: amount,
           fromChainId: bridgeFromChainId,
           tokenOut: secondToken.address,
-          toChainId: mvxChainId
+          toChainId: drtChainId
         }
       });
     }, 500),
@@ -268,7 +268,7 @@ export const Deposit = ({
       firstToken?.address,
       secondToken?.address,
       selectedChainOption,
-      mvxChainId,
+      drtChainId,
       nativeAuthToken,
       getRate
     ]
@@ -549,19 +549,19 @@ export const Deposit = ({
     handleSubmit,
     resetSwapForm
   } = useBridgeFormik({
-    isMvxConnected: Boolean(mvxAddress),
+    isDrtConnected: Boolean(drtAddress),
     rate,
     sender: namespaceSender ?? '',
-    receiver: mvxAddress ?? '',
+    receiver: drtAddress ?? '',
     firstToken,
     firstAmount,
     fromChainId: bridgeFromChainId,
-    toChainId: mvxChainId,
+    toChainId: drtChainId,
     secondToken,
     secondAmount,
     setForceRefetchRate,
     senderChainType: firstTokenChain?.chainType,
-    receiverChainType: ChainType.mvx,
+    receiverChainType: ChainType.drt,
     onSubmit
   });
 
@@ -651,10 +651,10 @@ export const Deposit = ({
         onSubmit={handleSubmit}
       >
         {showHistory && (
-          <BridgeHistory mvxAddress={mvxAddress} onClose={handleHistoryClose} />
+          <BridgeHistory drtAddress={drtAddress} onClose={handleHistoryClose} />
         )}
         <AmountCard
-          className={mxClsx(
+          className={drtClsx(
             'liq-pb-8 liq-pt-6 hover:liq-bg-neutral-700/50 sm:liq-pb-6',
             {
               'liq-pointer-events-none': isTokenSelectorVisible,
@@ -690,7 +690,7 @@ export const Deposit = ({
               disabled={isPendingRate}
               options={fromOptions}
               areOptionsLoading={isTokensLoading}
-              isMvxSelector={isFirstTokenMvx}
+              isDrtSelector={isFirstTokenDrt}
               isDestination={false}
               color="neutral-850"
               onChange={onChangeFirstSelect}
@@ -709,7 +709,7 @@ export const Deposit = ({
           )}
         </div>
         <AmountCard
-          className={mxClsx(
+          className={drtClsx(
             'liq-pb-8 liq-pt-6 hover:liq-bg-neutral-700/50 sm:liq-pb-6',
             {
               'liq-pointer-events-none': isTokenSelectorVisible
@@ -718,14 +718,14 @@ export const Deposit = ({
         >
           <div className="liq-flex liq-items-center liq-gap-1">
             <span>To</span>
-            <MvxAccountDisplay
-              accountAddress={mvxAddress}
-              chainIcon={safeImageUrl(mvxChain?.pngUrl)}
+            <DrtAccountDisplay
+              accountAddress={drtAddress}
+              chainIcon={safeImageUrl(drtChain?.pngUrl)}
               username={username}
-              accountExplorerUrl={`${options.mvxExplorerAddress}/accounts/${mvxAddress}`}
+              accountExplorerUrl={`${options.drtExplorerAddress}/accounts/${drtAddress}`}
               showTag={true}
-              onDisconnect={onMvxDisconnect}
-              onConnect={onMvxConnect}
+              onDisconnect={onDrtDisconnect}
+              onConnect={onDrtConnect}
             />
           </div>
           {receiverAddressError && (
@@ -754,7 +754,7 @@ export const Deposit = ({
               omitDisableClass={true}
               options={toOptions}
               areOptionsLoading={isTokensLoading}
-              isMvxSelector={isSecondTokenMvx}
+              isDrtSelector={isSecondTokenDrt}
               color="neutral-850"
               onChange={onChangeSecondSelect}
               onBlur={handleBlur}
@@ -763,29 +763,29 @@ export const Deposit = ({
           </div>
         </AmountCard>
         <div className="liq-flex liq-items-center liq-justify-center">
-          {!mvxAddress && (
-            <MvxConnectButton
-              mvxAccountAddress={mvxAddress}
-              icon={safeImageUrl(mvxChain?.pngUrl)}
-              onClick={onMvxConnect}
+          {!drtAddress && (
+            <DrtConnectButton
+              drtAccountAddress={drtAddress}
+              icon={safeImageUrl(drtChain?.pngUrl)}
+              onClick={onDrtConnect}
             />
           )}
-          {mvxAddress && !isAuthenticated && (
+          {drtAddress && !isAuthenticated && (
             <BridgeConnectButton
               className="liq-w-full liq-rounded-xl liq-bg-neutral-850/50 liq-px-8 liq-py-3 liq-font-semibold liq-text-primary-200 liq-transition-colors liq-duration-200 hover:enabled:liq-bg-primary-700/80 disabled:liq-opacity-50"
               disabled={isPendingRate}
               activeChain={firstTokenChain}
             />
           )}
-          {mvxAddress && isAuthenticated && (
-            <MxButton
+          {drtAddress && isAuthenticated && (
+            <DrtButton
               type="submit"
               variant="neutral-850"
               className="liq-w-full disabled:liq-bg-neutral-850/50 liq-py-3 hover:enabled:liq-bg-primary !liq-text-primary-200"
               disabled={
                 !hasAmounts ||
                 isPendingRate ||
-                !mvxAddress ||
+                !drtAddress ||
                 !namespaceSender ||
                 hasError ||
                 pendingSigning
@@ -795,11 +795,11 @@ export const Deposit = ({
                 <div className="liq-flex liq-justify-center liq-items-center liq-gap-2">
                   <div>Deposit on </div>
                   <img
-                    src={safeImageUrl(mvxChain?.pngUrl)}
+                    src={safeImageUrl(drtChain?.pngUrl)}
                     alt=""
                     className="liq-h-[1.5rem] liq-w-[1.5rem] liq-rounded-lg"
                   />
-                  <div>MultiversX</div>
+                  <div>DharitrI</div>
                 </div>
               )}
               {!hasAmounts && !pendingSigning && (
@@ -815,14 +815,14 @@ export const Deposit = ({
                   />
                   <div>Depositing on</div>
                   <img
-                    src={safeImageUrl(mvxChain?.pngUrl)}
+                    src={safeImageUrl(drtChain?.pngUrl)}
                     alt=""
                     className="liq-h-[1.5rem] liq-w-[1.5rem] liq-rounded-lg"
                   />
-                  <div>MultiversX</div>
+                  <div>DharitrI</div>
                 </div>
               )}
-            </MxButton>
+            </DrtButton>
           )}
         </div>
         {namespaceSender && siginingTransactionsCount > 0 && (

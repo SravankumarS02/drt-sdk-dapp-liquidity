@@ -1,6 +1,6 @@
 import { ChangeEvent, FocusEvent } from 'react';
 import { NumericFormat } from 'react-number-format';
-import { mxClsx } from '../../utils/mxClsx';
+import { drtClsx } from '../../utils/drtClsx';
 
 export const AmountInput = ({
   inputName,
@@ -44,7 +44,7 @@ export const AmountInput = ({
   return (
     <div className="liq-flex liq-w-full liq-flex-col liq-justify-between">
       <div
-        className={mxClsx(
+        className={drtClsx(
           'liq-flex liq-text-base liq-max-w-none liq-w-full liq-bg-transparent liq-relative',
           {
             'liq-disabled liq-animate-loader': disabled
@@ -59,7 +59,7 @@ export const AmountInput = ({
           thousandSeparator=","
           allowNegative={false}
           disabled={disabled}
-          className={mxClsx(
+          className={drtClsx(
             'liq-text-3xl liq-leading-9 liq-min-h-12 liq-py-0 liq-w-full liq-h-full liq-border-none liq-font-medium liq-px-0 liq-outline-0 liq-bg-transparent focus-visible:liq-outline-none',
             {
               'liq-disabled liq-animate-pulse': disabled && !omitDisableClass

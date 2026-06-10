@@ -1,5 +1,5 @@
 import { TokenType } from '../../../../types/token';
-import { mxClsx } from '../../../utils/mxClsx';
+import { drtClsx } from '../../../utils/drtClsx';
 
 interface TokenSymbolProps {
   className?: string;
@@ -20,7 +20,7 @@ export const TokenSymbol = ({
 
   return (
     <div
-      className={mxClsx(
+      className={drtClsx(
         'liq-flex liq-items-center liq-gap-2',
         wrapperClassName
       )}

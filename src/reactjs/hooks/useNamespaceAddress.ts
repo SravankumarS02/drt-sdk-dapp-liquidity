@@ -9,7 +9,7 @@ import { ChainType } from '../../types/chainType';
  * Mapping:
  *   ChainType.sui  → 'sui'    namespace
  *   ChainType.evm  → 'eip155' namespace
- *   ChainType.mvx  → undefined (MVX addresses come from the dApp's own auth layer)
+ *   ChainType.drt  → undefined (DRT addresses come from the dApp's own auth layer)
  *   all others     → undefined
  *
  * Because hooks must be called unconditionally and before derived values in the same

@@ -13,7 +13,7 @@ interface UseBridgeTokenSelectionProps {
   toTokens?: TokenType[];
   isTokensLoading: boolean;
   activeChainId?: string;
-  mvxChainId?: string;
+  drtChainId?: string;
   callbackRoute: string;
   forcedDestinationTokenSymbol?: string;
   onNavigate?: (url: string, options?: object) => void;
@@ -30,7 +30,7 @@ export const useBridgeTokenSelection = ({
   toTokens,
   isTokensLoading,
   activeChainId,
-  mvxChainId,
+  drtChainId,
   callbackRoute,
   forcedDestinationTokenSymbol,
   onNavigate,
@@ -46,11 +46,11 @@ export const useBridgeTokenSelection = ({
     () =>
       fromTokens
         ?.filter((token) => {
-          // If mvxChainId is provided, only show tokens from that chain
-          if (mvxChainId) {
+          // If drtChainId is provided, only show tokens from that chain
+          if (drtChainId) {
             return (
               token.chainId.toString().toLowerCase() ===
-              mvxChainId.toString().toLowerCase()
+              drtChainId.toString().toLowerCase()
             );
           }
           return true;
@@ -60,7 +60,7 @@ export const useBridgeTokenSelection = ({
           identifier: token.address,
           ticker: token.symbol
         })) ?? [],
-    [fromTokens, mvxChainId]
+    [fromTokens, drtChainId]
   );
 
   const getAvailableTokens = useCallback(
@@ -93,7 +93,7 @@ export const useBridgeTokenSelection = ({
   }, [firstToken?.symbol, toTokens]);
 
   const selectedChainOption = useMemo(() => {
-    const anchorToken = mvxChainId ? secondToken : firstToken;
+    const anchorToken = drtChainId ? secondToken : firstToken;
     const byAnchorToken =
       anchorToken &&
       chains?.find((option) =>
@@ -109,7 +109,7 @@ export const useBridgeTokenSelection = ({
       return byActiveChain;
     }
     // AppKit active network often stays EVM when the user only connects Sui (non-EVM namespace).
-    const byOtherToken = mvxChainId
+    const byOtherToken = drtChainId
       ? firstToken &&
         chains?.find((option) =>
           sameBridgeApiChainId(option.chainId, firstToken.chainId)
@@ -123,7 +123,7 @@ export const useBridgeTokenSelection = ({
     activeChain?.id,
     chains,
     firstToken?.chainId,
-    mvxChainId,
+    drtChainId,
     secondToken?.chainId
   ]);
 

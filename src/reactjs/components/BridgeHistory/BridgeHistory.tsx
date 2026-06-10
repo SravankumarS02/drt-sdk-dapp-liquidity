@@ -7,7 +7,7 @@ import { faClose } from '@fortawesome/free-solid-svg-icons/faClose';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { useCallback, useMemo } from 'react';
 import { useAccount } from 'reactjs/hooks';
-import { MVX_CHAIN_IDS } from '../../../constants';
+import { DRT_CHAIN_IDS } from '../../../constants';
 import { ChainDTO } from '../../../dto/Chain.dto';
 import { TransactionDTO } from '../../../dto/Transaction.dto';
 import { safeImageUrl } from '../../../helpers/safeImageUrl';
@@ -18,39 +18,39 @@ import { useWeb3App } from '../../context/useWeb3App';
 import { useFetchBridgeData } from '../../hooks/useFetchBridgeData';
 import { useGetHistoryQuery } from '../../queries/useGetHistory.query';
 import { formatAmount } from '../../utils/formatAmount';
-import { mxClsx } from '../../utils/mxClsx';
-import { MxTooltip } from '../base';
-import { MxButton } from '../base/MxButton';
-import { MxCard } from '../base/MxCard';
+import { drtClsx } from '../../utils/drtClsx';
+import { DrtTooltip } from '../base';
+import { DrtButton } from '../base/DrtButton';
+import { DrtCard } from '../base/DrtCard';
 
 export const BridgeHistory = ({
-  mvxAddress,
+  drtAddress,
   onClose
 }: {
-  mvxAddress?: string;
+  drtAddress?: string;
   onClose: () => void;
 }) => {
   const { options, bridgeOnly } = useWeb3App();
   const bridgeAccount = useAccount();
   const {
-    data: mvxTransactions,
+    data: drtTransactions,
     isLoading,
     isError
   } = useGetHistoryQuery({
-    address: mvxAddress
+    address: drtAddress
   });
   const { data: bridgeTransactions } = useGetHistoryQuery({
     address: bridgeAccount.address ?? ''
   });
 
   const mergedTransactions = useMemo(() => {
-    const mvxTxs = mvxTransactions ?? [];
+    const drtTxs = drtTransactions ?? [];
     const bridgeTxs =
       bridgeOnly && bridgeTransactions ? bridgeTransactions : [];
-    return [...mvxTxs, ...bridgeTxs].sort(
+    return [...drtTxs, ...bridgeTxs].sort(
       (a, b) => b.depositTimestamp - a.depositTimestamp
     );
-  }, [bridgeOnly, bridgeTransactions, mvxTransactions]);
+  }, [bridgeOnly, bridgeTransactions, drtTransactions]);
 
   const resolveTransactionIcon = useCallback((transaction: TransactionDTO) => {
     switch (transaction.status) {
@@ -97,19 +97,19 @@ export const BridgeHistory = ({
 
   const {
     evmTokensWithBalances,
-    mvxTokensWithBalances,
+    drtTokensWithBalances,
     chains,
     isTokensLoading: tokensLoading,
     isChainsLoading
   } = useFetchBridgeData({
-    mvxAddress,
-    mvxApiURL: options.mvxApiURL
+    drtAddress,
+    drtApiURL: options.drtApiURL
   });
 
   const tokensMap = useMemo<Record<string, TokenType>>(() => {
     return [
       ...(evmTokensWithBalances ?? ([] as TokenType[])),
-      ...(mvxTokensWithBalances ?? ([] as TokenType[]))
+      ...(drtTokensWithBalances ?? ([] as TokenType[]))
     ].reduce(
       (acc, token) => {
         acc[token.address.toLowerCase()] = token;
@@ -117,7 +117,7 @@ export const BridgeHistory = ({
       },
       {} as Record<string, TokenType>
     );
-  }, [evmTokensWithBalances, mvxTokensWithBalances]);
+  }, [evmTokensWithBalances, drtTokensWithBalances]);
 
   const chainsMap = useMemo(() => {
     return (chains ?? []).reduce(
@@ -129,7 +129,7 @@ export const BridgeHistory = ({
     );
   }, [chains]);
 
-  const className = mxClsx(
+  const className = drtClsx(
     'liq-flex liq-flex-col liq-absolute liq-left-0 liq-top-0 liq-order-1 liq-mx-auto liq-w-full liq-gap-1 liq-pt-12 lg:liq-order-2 lg:liq-max-w-[27.5rem] !liq-min-h-[26rem] !liq-h-[26rem] !lg:liq-pt-0 !liq-bg-neutral-850 !liq-z-[16] !liq-p-2 !liq-pointer-events-auto',
     {
       '!liq-disabled !liq-animate-pulse':
@@ -138,19 +138,19 @@ export const BridgeHistory = ({
   );
 
   if (isLoading && !transactions) {
-    return <MxCard className={mxClsx('liq-flex', className)} />;
+    return <DrtCard className={drtClsx('liq-flex', className)} />;
   }
 
   if (isError && !transactions) {
     return (
-      <MxCard className={mxClsx('liq-flex liq-flex-col liq-gap-1', className)}>
+      <DrtCard className={drtClsx('liq-flex liq-flex-col liq-gap-1', className)}>
         Something went wrong. Please try again later.
-      </MxCard>
+      </DrtCard>
     );
   }
 
   return (
-    <MxCard className={mxClsx('liq-flex liq-flex-col liq-gap-1', className)}>
+    <DrtCard className={drtClsx('liq-flex liq-flex-col liq-gap-1', className)}>
       <div
         className={
           'liq-flex liq-items-center liq-justify-between liq-py-1 liq-mt-0.5'
@@ -159,19 +159,19 @@ export const BridgeHistory = ({
         <div className="liq-flex liq-flex-1 liq-items-center liq-justify-center liq-text-center liq-text-lg">
           History
         </div>
-        <MxButton
+        <DrtButton
           btnSize="md"
           className="liq-border-none !liq-p-0 !liq-mr-2"
           variant="link-neutral-500"
           onClick={onClose}
         >
           <FontAwesomeIcon icon={faClose} size="xl" />
-        </MxButton>
+        </DrtButton>
       </div>
 
       <div className="scrollbar-thin liq-flex liq-flex-1 liq-flex-col liq-gap-1 liq-overflow-y-scroll">
         {transactions?.length === 0 && (
-          <MxCard
+          <DrtCard
             cardSize="lg"
             variant="transparent"
             className={
@@ -186,20 +186,20 @@ export const BridgeHistory = ({
                   className="liq-rounded-full liq-bg-primary-400 liq-text-[#2b617a]"
                 />
               </div>
-              <div className={mxClsx('liq-flex liq-flex-col liq-items-center')}>
+              <div className={drtClsx('liq-flex liq-flex-col liq-items-center')}>
                 <div className="liq-text-xl">No transactions</div>
                 <div className="liq-text-neutral-400">
                   Your transactions history will appear here
                 </div>
               </div>
             </div>
-          </MxCard>
+          </DrtCard>
         )}
         {transactions &&
           transactions?.length > 0 &&
           transactions.map((transaction, index) => {
             return (
-              <MxCard
+              <DrtCard
                 key={`${transaction.txHash}-${index}`}
                 cardSize="lg"
                 variant="neutral-750"
@@ -209,24 +209,24 @@ export const BridgeHistory = ({
               >
                 <div className="liq-align-center liq-flex liq-justify-between liq-gap-1">
                   <div
-                    className={mxClsx('liq-flex liq-items-center liq-gap-1', {
+                    className={drtClsx('liq-flex liq-items-center liq-gap-1', {
                       'liq-text-yellow-200': transaction.status === 'pending',
                       'liq-text-green-200': transaction.status === 'success',
                       'liq-text-red-200': transaction.status === 'failed'
                     })}
                   >
-                    <MxTooltip
+                    <DrtTooltip
                       placement="top"
                       buttonText={transaction.statusIcon}
                     >
                       {new Date(
                         transaction.depositTimestamp * 1000
                       ).toLocaleString()}
-                    </MxTooltip>
+                    </DrtTooltip>
 
-                    {MVX_CHAIN_IDS.includes(transaction.toChainId) ? (
+                    {DRT_CHAIN_IDS.includes(transaction.toChainId) ? (
                       <>
-                        <MxTooltip
+                        <DrtTooltip
                           placement="top"
                           buttonText={
                             <FontAwesomeIcon
@@ -236,7 +236,7 @@ export const BridgeHistory = ({
                           }
                         >
                           Deposit
-                        </MxTooltip>
+                        </DrtTooltip>
                         <span className="liq-text-wrap">
                           {formatAmount({
                             decimals:
@@ -292,7 +292,7 @@ export const BridgeHistory = ({
                       </>
                     ) : (
                       <>
-                        <MxTooltip
+                        <DrtTooltip
                           placement="top"
                           buttonText={
                             <FontAwesomeIcon
@@ -302,7 +302,7 @@ export const BridgeHistory = ({
                           }
                         >
                           Transfer
-                        </MxTooltip>
+                        </DrtTooltip>
                         <span className="liq-text-wrap">
                           {formatAmount({
                             decimals:
@@ -359,7 +359,7 @@ export const BridgeHistory = ({
                       </>
                     )}
                   </div>
-                  {transaction.provider === ProviderType.MultiversxBridge && (
+                  {transaction.provider === ProviderType.DharitriBridge && (
                     <a
                       href={`${options.bridgeURL}/status/${transaction.txHash}`}
                       target="_blank"
@@ -367,7 +367,7 @@ export const BridgeHistory = ({
                       className="liq-flex"
                     >
                       <div className="liq-ml-auto liq-mr-0 liq-flex liq-items-center liq-gap-1">
-                        <MxTooltip
+                        <DrtTooltip
                           placement="top"
                           buttonText={
                             <img
@@ -379,15 +379,15 @@ export const BridgeHistory = ({
                           shouldStopPropagation={false}
                         >
                           View
-                        </MxTooltip>
+                        </DrtTooltip>
                       </div>
                     </a>
                   )}
                 </div>
-              </MxCard>
+              </DrtCard>
             );
           })}
       </div>
-    </MxCard>
+    </DrtCard>
   );
 };

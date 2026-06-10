@@ -5,12 +5,12 @@ import { useEffect, useMemo, useState } from 'react';
 import { SelectContainer } from './components/SelectContainer';
 import { SelectContent } from './components/SelectContent';
 import { SelectedOption } from './components/SelectedOption';
-import { MVX_CHAIN_IDS } from '../../../constants';
+import { DRT_CHAIN_IDS } from '../../../constants';
 import { TokenType } from '../../../types/token';
 import { useResolveTokenChain } from '../../hooks/useResolveTokenChain';
 import { useGetChainsQuery } from '../../queries/useGetChains.query';
-import { mxClsx } from '../../utils/mxClsx';
-import { MxButton } from '../base/MxButton';
+import { drtClsx } from '../../utils/drtClsx';
+import { DrtButton } from '../base/DrtButton';
 import { DisplayAmount } from '../DisplayAmount';
 
 export const TokenSelector = ({
@@ -20,7 +20,7 @@ export const TokenSelector = ({
   areOptionsLoading = false,
   className = '',
   disabled = false,
-  isMvxSelector = false,
+  isDrtSelector = false,
   omitDisableClass = false,
   isDestination = false,
   color = 'neutral-750',
@@ -34,7 +34,7 @@ export const TokenSelector = ({
   selectedOption?: TokenType;
   areOptionsLoading?: boolean;
   disabled?: boolean;
-  isMvxSelector?: boolean;
+  isDrtSelector?: boolean;
   omitDisableClass?: boolean;
   isDestination?: boolean;
   className?: string;
@@ -52,28 +52,28 @@ export const TokenSelector = ({
   });
 
   const chains = useMemo(() => {
-    if (isMvxSelector) {
+    if (isDrtSelector) {
       return (
         data?.filter((chain) =>
-          MVX_CHAIN_IDS.includes(chain.chainId.toString())
+          DRT_CHAIN_IDS.includes(chain.chainId.toString())
         ) ?? []
       );
     }
 
     return (
       data?.filter(
-        (chain) => !MVX_CHAIN_IDS.includes(chain.chainId.toString())
+        (chain) => !DRT_CHAIN_IDS.includes(chain.chainId.toString())
       ) ?? []
     );
-  }, [data, isMvxSelector]);
+  }, [data, isDrtSelector]);
 
-  const isDestinationMvx = useMemo(() => {
-    const shouldDisable = isMvxSelector && isDestination;
+  const isDestinationDrt = useMemo(() => {
+    const shouldDisable = isDrtSelector && isDestination;
 
     return shouldDisable;
-  }, [isMvxSelector, isDestination]);
+  }, [isDrtSelector, isDestination]);
 
-  const isVisuallyDisabled = disabled || isDestinationMvx;
+  const isVisuallyDisabled = disabled || isDestinationDrt;
 
   const handleOnClick = () => setShow(true);
 
@@ -87,7 +87,7 @@ export const TokenSelector = ({
   if (showLoadingSkeleton) {
     return (
       <div
-        className={mxClsx(
+        className={drtClsx(
           'liq-h-12 liq-w-40 liq-animate-pulse',
           {
             'liq-rounded-xl': true,
@@ -116,7 +116,7 @@ export const TokenSelector = ({
             }}
             tokens={options}
             chains={chains}
-            isMvxSelector={isMvxSelector}
+            isDrtSelector={isDrtSelector}
             areChainsLoading={areChainsLoading}
             selectedToken={selectedOption}
           />
@@ -129,7 +129,7 @@ export const TokenSelector = ({
             name={name}
             type="button"
             role="combobox"
-            className={mxClsx(
+            className={drtClsx(
               'focus-primary liq-group liq-flex liq-cursor-pointer liq-items-center liq-gap-2 liq-transition-colors liq-duration-200 liq-relative',
               {
                 'liq-rounded-e-lg liq-rounded-s-3xl liq-px-1 liq-py-1 liq-pr-3':
@@ -187,14 +187,14 @@ export const TokenSelector = ({
                 />
               </div>
               {onMaxBtnClick && (
-                <MxButton
+                <DrtButton
                   btnSize="xs"
                   variant="neutral-800"
                   disabled={disabled}
                   onClick={onMaxBtnClick}
                 >
                   <span className="liq-text-neutral-300">MAX</span>
-                </MxButton>
+                </DrtButton>
               )}
             </div>
           </div>

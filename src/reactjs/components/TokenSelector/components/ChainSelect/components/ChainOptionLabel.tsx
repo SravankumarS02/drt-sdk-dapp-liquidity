@@ -1,4 +1,4 @@
-import { mxClsx } from 'reactjs/utils';
+import { drtClsx } from 'reactjs/utils';
 import { safeImageUrl } from '../../../../../../helpers/safeImageUrl';
 import AllNetworks from '../../../../../assets/all-networks.svg';
 import {
@@ -40,7 +40,7 @@ export const ChainOptionLabel = ({
                 )}
                 alt={''}
                 loading="lazy"
-                className={mxClsx('liq-h-full liq-w-full', {
+                className={drtClsx('liq-h-full liq-w-full', {
                   'liq-rounded-lg': chain.id !== ALL_NETWORK_ID
                 })}
               />

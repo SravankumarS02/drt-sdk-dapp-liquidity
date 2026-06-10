@@ -4,8 +4,8 @@ import { Transfer } from './Transfer';
 import { useWeb3App } from '../../context/useWeb3App';
 
 interface BridgeFormProps {
-  mvxChainId: string;
-  mvxAddress?: string;
+  drtChainId: string;
+  drtAddress?: string;
   username?: string;
   callbackRoute?: string;
   firstTokenIdentifier?: string;
@@ -17,11 +17,11 @@ interface BridgeFormProps {
   forcedDestinationTokenSymbol?: string;
   onSuccessfullySentTransaction?: (txHashes?: string[]) => void;
   onFailedSentTransaction?: (message?: string) => void;
-  onSuccessfullySentMvxTransaction?: (txHashes?: string[]) => void;
-  onFailedSentMvxTransaction?: (message?: string) => void;
+  onSuccessfullySentDrtTransaction?: (txHashes?: string[]) => void;
+  onFailedSentDrtTransaction?: (message?: string) => void;
   onHistoryClose?: () => void;
-  onMvxConnect: () => void;
-  onMvxDisconnect?: () => void;
+  onDrtConnect: () => void;
+  onDrtDisconnect?: () => void;
   /**
    * Called after the SDK updates the URL with token query params.
    * The SDK always calls `history.replaceState` first, so the URL is already
@@ -35,8 +35,8 @@ interface BridgeFormProps {
 }
 
 export const BridgeForm = ({
-  mvxChainId,
-  mvxAddress,
+  drtChainId,
+  drtAddress,
   username,
   callbackRoute = '/',
   firstTokenIdentifier,
@@ -47,11 +47,11 @@ export const BridgeForm = ({
   showHistory,
   forcedDestinationTokenSymbol,
   onSuccessfullySentTransaction,
-  onSuccessfullySentMvxTransaction,
-  onFailedSentMvxTransaction,
+  onSuccessfullySentDrtTransaction,
+  onFailedSentDrtTransaction,
   onFailedSentTransaction,
-  onMvxConnect,
-  onMvxDisconnect,
+  onDrtConnect,
+  onDrtDisconnect,
   onHistoryClose,
   onNavigate
 }: BridgeFormProps) => {
@@ -73,8 +73,8 @@ export const BridgeForm = ({
 
   return direction === 'deposit' ? (
     <Deposit
-      mvxChainId={mvxChainId}
-      mvxAddress={mvxAddress}
+      drtChainId={drtChainId}
+      drtAddress={drtAddress}
       username={username}
       callbackRoute={callbackRoute}
       firstTokenIdentifier={firstTokenIdentifier}
@@ -89,14 +89,14 @@ export const BridgeForm = ({
       onSuccessfullySentTransaction={onSuccessfullySentTransaction}
       onFailedSentTransaction={onFailedSentTransaction}
       onHistoryClose={onHistoryClose}
-      onMvxConnect={onMvxConnect}
-      onMvxDisconnect={onMvxDisconnect}
+      onDrtConnect={onDrtConnect}
+      onDrtDisconnect={onDrtDisconnect}
       onNavigate={onNavigate}
     />
   ) : (
     <Transfer
-      mvxChainId={mvxChainId}
-      mvxAddress={mvxAddress}
+      drtChainId={drtChainId}
+      drtAddress={drtAddress}
       username={username}
       callbackRoute={callbackRoute}
       firstTokenIdentifier={firstTokenIdentifier}
@@ -108,11 +108,11 @@ export const BridgeForm = ({
       forcedDestinationTokenSymbol={forcedDestinationTokenSymbol}
       direction={direction}
       onChangeDirection={handleChangeDirection}
-      onSuccessfullySentTransaction={onSuccessfullySentMvxTransaction}
-      onFailedSentTransaction={onFailedSentMvxTransaction}
+      onSuccessfullySentTransaction={onSuccessfullySentDrtTransaction}
+      onFailedSentTransaction={onFailedSentDrtTransaction}
       onHistoryClose={onHistoryClose}
-      onMvxConnect={onMvxConnect}
-      onMvxDisconnect={onMvxDisconnect}
+      onDrtConnect={onDrtConnect}
+      onDrtDisconnect={onDrtDisconnect}
       onNavigate={onNavigate}
     />
   );

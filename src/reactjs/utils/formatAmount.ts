@@ -1,5 +1,5 @@
-import { formatAmount as dappCoreFormatAmount } from '@multiversx/sdk-dapp-utils/out/helpers/formatAmount';
-import { stringIsInteger } from '@multiversx/sdk-dapp-utils/out/helpers/stringIsInteger';
+import { formatAmount as dappCoreFormatAmount } from '@sravankumar02/sdk-dapp-utils/out/helpers/formatAmount';
+import { stringIsInteger } from '@sravankumar02/sdk-dapp-utils/out/helpers/stringIsInteger';
 import { roundAmount } from './roundAmount';
 
 export const formatAmount = ({

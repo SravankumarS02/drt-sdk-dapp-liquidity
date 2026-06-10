@@ -31,6 +31,6 @@ export function useDisconnectOnChainTypeChange(
       // No namespace arg = disconnect the active EVM (eip155) session
       void disconnect();
     }
-    // SOL, BTC, MVX: not managed via AppKit namespaces — nothing to disconnect here
+    // SOL, BTC, DRT: not managed via AppKit namespaces — nothing to disconnect here
   }, [chainType]);
 }

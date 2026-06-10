@@ -1,4 +1,4 @@
-import { formatAmount } from '@multiversx/sdk-dapp-utils/out/helpers/formatAmount';
+import { formatAmount } from '@sravankumar02/sdk-dapp-utils/out/helpers/formatAmount';
 import { useCallback, useEffect, useState } from 'react';
 import { TokenType } from '../../../../types/token';
 import { BridgeFormikValuesEnum } from '../../../hooks/useBridgeFormik';

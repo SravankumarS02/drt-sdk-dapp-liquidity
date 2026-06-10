@@ -1,6 +1,6 @@
 import { Placement } from 'react-joyride';
-import { mxClsx } from '../../../../utils/mxClsx';
-import { MxTooltip } from '../../../base/MxTooltip';
+import { drtClsx } from '../../../../utils/drtClsx';
+import { DrtTooltip } from '../../../base/DrtTooltip';
 
 interface PrecisedAmountProps {
   amount: string;
@@ -41,14 +41,14 @@ export const PrecisedAmount = ({
     const nonZeroDecimals = nonZeroDecimalsArr?.join('');
 
     return (
-      <MxTooltip
+      <DrtTooltip
         placement={tooltipPlacement}
         buttonText={
-          <span {...rest} className={mxClsx(className)}>
+          <span {...rest} className={drtClsx(className)}>
             {prefix}
             {valueParts[0]}
             .0
-            <sub className={mxClsx(className, 'liq-text-[60%]')}>
+            <sub className={drtClsx(className, 'liq-text-[60%]')}>
               {firstNonZeroIndex - 2}
             </sub>
             0{nonZeroDecimals}
@@ -59,14 +59,14 @@ export const PrecisedAmount = ({
         hideTooltip={!shouldShowTooltip}
       >
         {amount}
-      </MxTooltip>
+      </DrtTooltip>
     );
   }
 
   const hasDecimals = valueParts[1] && !areAllDigitsZeroes;
 
   return (
-    <span {...rest} className={mxClsx(className)}>
+    <span {...rest} className={drtClsx(className)}>
       {prefix}
       {valueParts[0]}
       {hasDecimals && <>.{valueParts[1]}</>}

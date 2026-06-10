@@ -2,6 +2,6 @@ export enum ChainType {
   evm = 'evm',
   sol = 'sol',
   btc = 'btc',
-  mvx = 'mvx',
+  drt = 'drt',
   sui = 'sui'
 }

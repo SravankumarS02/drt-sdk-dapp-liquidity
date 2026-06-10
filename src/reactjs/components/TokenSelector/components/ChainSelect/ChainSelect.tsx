@@ -45,8 +45,8 @@ export const ChainSelect = ({
         id: ALL_NETWORK_ID,
         name: 'all',
         networkName: 'All',
-        svgUrl: 'https://cdn.multiversx.com/liquidity-sdk/all-networks.svg',
-        pngUrl: 'https://cdn.multiversx.com/liquidity-sdk/all-networks.svg'
+        svgUrl: 'https://cdn.dharitri.org/liquidity-sdk/all-networks.svg',
+        pngUrl: 'https://cdn.dharitri.org/liquidity-sdk/all-networks.svg'
       }
     });
 

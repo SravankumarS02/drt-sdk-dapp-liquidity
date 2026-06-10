@@ -11,7 +11,7 @@ export function assertRateConfirmationMatchesIntent(
   transactions: ServerTransaction[]
 ): void {
   for (const tx of transactions) {
-    // Check MvX fromChainId field (present when the server returns MultiversX transactions)
+    // Check DrT fromChainId field (present when the server returns DharitrI transactions)
     if (
       tx.fromChainId !== undefined &&
       String(tx.fromChainId) !== String(intent.fromChainId)
@@ -33,7 +33,7 @@ export function assertRateConfirmationMatchesIntent(
       );
     }
 
-    // Check MvX sender field (present when the server returns MultiversX transactions)
+    // Check DrT sender field (present when the server returns DharitrI transactions)
     if (
       tx.sender !== undefined &&
       tx.sender !== '' &&

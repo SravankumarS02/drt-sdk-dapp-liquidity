@@ -3,26 +3,26 @@ import { useGetChainsQuery } from '../queries/useGetChains.query';
 
 export const useFetchBridgeData = ({
   refetchTrigger,
-  mvxAddress,
-  mvxApiURL
+  drtAddress,
+  drtApiURL
 }: {
   refetchTrigger?: number;
-  mvxAddress?: string;
-  mvxApiURL: string;
+  drtAddress?: string;
+  drtApiURL: string;
 }) => {
   const {
     isTokensError,
     isTokensLoading,
     evmTokensWithBalances,
     isLoadingEvmTokensBalances,
-    isErrorMvxTokensBalances,
-    mvxTokensWithBalances,
-    isLoadingMvxTokensBalances,
+    isErrorDrtTokensBalances,
+    drtTokensWithBalances,
+    isLoadingDrtTokensBalances,
     isErrorEvmTokensBalances,
     tokens
   } = useFetchTokens({
-    mvxApiURL,
-    mvxAddress,
+    drtApiURL,
+    drtAddress,
     refetchTrigger
   });
 
@@ -37,9 +37,9 @@ export const useFetchBridgeData = ({
     isTokensLoading,
     evmTokensWithBalances,
     isLoadingEvmTokensBalances,
-    isErrorMvxTokensBalances,
-    mvxTokensWithBalances,
-    isLoadingMvxTokensBalances,
+    isErrorDrtTokensBalances,
+    drtTokensWithBalances,
+    isLoadingDrtTokensBalances,
     isErrorEvmTokensBalances,
     chains,
     isChainsLoading,

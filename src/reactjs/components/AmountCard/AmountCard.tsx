@@ -1,6 +1,6 @@
 import { ReactNode } from 'react';
-import { mxClsx } from '../../utils/mxClsx';
-import { MxCard } from '../base';
+import { drtClsx } from '../../utils/drtClsx';
+import { DrtCard } from '../base';
 
 export const AmountCard = ({
   className,
@@ -10,15 +10,15 @@ export const AmountCard = ({
   children?: ReactNode;
 }) => {
   return (
-    <MxCard
+    <DrtCard
       cardSize="lg"
       variant="neutral-750"
-      className={mxClsx(
+      className={drtClsx(
         'liq-flex liq-flex-col liq-gap-4 liq-outline liq-outline-transparent',
         className
       )}
     >
       {children}
-    </MxCard>
+    </DrtCard>
   );
 };

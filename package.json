@@ -1,15 +1,15 @@
 {
-  "name": "@multiversx/sdk-dapp-liquidity",
-  "author": "MultiversX",
-  "description": "A complete toolkit for bridging assets between MultiversX, Ethereum, BNB Chain and Sui",
+  "name": "@dharitricore/sdk-dapp-liquidity",
+  "author": "DharitrI",
+  "description": "A complete toolkit for bridging assets between DharitrI, Ethereum, BNB Chain and Sui",
   "license": "MIT",
   "version": "2.3.0",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/multiversx/mx-sdk-dapp-liquidity.git"
+    "url": "git+https://github.com/dharitricore/drt-sdk-dapp-liquidity.git"
   },
   "keywords": [
-    "multiversx",
+    "dharitri",
     "bridge",
     "ethereum",
     "binance chain",
@@ -27,9 +27,9 @@
     "multichain integration"
   ],
   "bugs": {
-    "url": "https://github.com/multiversx/mx-sdk-dapp-liquidity/issues"
+    "url": "https://github.com/dharitricore/drt-sdk-dapp-liquidity/issues"
   },
-  "homepage": "https://github.com/multiversx/mx-sdk-dapp-liquidity#readme",
+  "homepage": "https://github.com/dharitricore/drt-sdk-dapp-liquidity#readme",
   "main": "index.js",
   "module": "index.mjs",
   "types": "index.d.ts",
@@ -52,7 +52,7 @@
     "@fortawesome/free-solid-svg-icons": "6.7.2",
     "@fortawesome/react-fontawesome": "3.3.1",
     "@headlessui/react": "2.2.10",
-    "@multiversx/sdk-dapp-utils": "3.0.2",
+    "@sravankumar02/sdk-dapp-utils": "3.0.2",
     "@popperjs/core": "2.11.8",
     "@reown/appkit": "1.8.19",
     "@reown/appkit-adapter-bitcoin": "1.8.19",
@@ -80,7 +80,7 @@
     "yup": "1.4.0"
   },
   "peerDependencies": {
-    "@multiversx/sdk-core": ">= 15.x",
+    "@sravankumar02/sdk-core": ">= 15.x",
     "@wagmi/core": ">= 3.x",
     "bignumber.js": ">= 9.x",
     "clsx": ">= 2.x",
@@ -89,7 +89,7 @@
     "tailwindcss": ">= 3"
   },
   "devDependencies": {
-    "@multiversx/sdk-core": "15.4.1",
+    "@sravankumar02/sdk-core": "15.4.1",
     "@rollup/plugin-node-resolve": "15.2.3",
     "@swc-node/jest": "1.6.6",
     "@swc/core": "1.5.24",

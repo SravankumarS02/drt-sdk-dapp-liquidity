@@ -1,32 +1,32 @@
 import { useEffect, useMemo } from 'react';
 import { useAccount } from './useAccount';
 import { useBridgeApiChainId } from './useBridgeApiChainId';
-import { MVX_CHAIN_IDS } from '../../constants';
+import { DRT_CHAIN_IDS } from '../../constants';
 import { useWeb3App } from '../context/useWeb3App.ts';
 import { useGetAllTokensQuery } from '../queries/useGetAllTokens.query';
 import {
-  useInvalidateMvxTokensBalancesQuery,
-  useGetMvxTokensBalancesQuery
-} from '../queries/useGetMvxTokensBalances.query';
+  useInvalidateDrtTokensBalancesQuery,
+  useGetDrtTokensBalancesQuery
+} from '../queries/useGetDrtTokensBalances.query';
 import {
   useInvalidateEvmTokensBalances,
-  useGetNonMvxTokensBalancesQuery
-} from '../queries/useGetNonMvxTokensBalances.query';
+  useGetNonDrtTokensBalancesQuery
+} from '../queries/useGetNonDrtTokensBalances.query';
 
 export const useFetchTokens = ({
-  mvxAddress,
-  mvxApiURL,
+  drtAddress,
+  drtApiURL,
   refetchTrigger
 }: {
-  mvxAddress?: string;
-  mvxApiURL: string;
+  drtAddress?: string;
+  drtApiURL: string;
   refetchTrigger?: number;
 }) => {
   const bridgeApiChainId = useBridgeApiChainId();
   const account = useAccount();
   const { nativeAuthToken, bridgeOnly } = useWeb3App();
-  const invalidateMvxTokensBalancesQuery =
-    useInvalidateMvxTokensBalancesQuery();
+  const invalidateDrtTokensBalancesQuery =
+    useInvalidateDrtTokensBalancesQuery();
   const invalidateEvmTokensBalances = useInvalidateEvmTokensBalances();
 
   const {
@@ -38,48 +38,48 @@ export const useFetchTokens = ({
     bridgeOnly
   });
 
-  const nonMvxTokens = useMemo(
+  const nonDrtTokens = useMemo(
     () =>
       tokens?.filter(
         (token) =>
-          !MVX_CHAIN_IDS.includes(token.chainId.toString()) &&
+          !DRT_CHAIN_IDS.includes(token.chainId.toString()) &&
           token.chainId.toLowerCase() !== 'fiat'
       ),
     [tokens]
   );
 
-  const mvxTokens = useMemo(
+  const drtTokens = useMemo(
     () =>
       tokens?.filter((token) =>
-        MVX_CHAIN_IDS.includes(token.chainId.toString())
+        DRT_CHAIN_IDS.includes(token.chainId.toString())
       ),
     [tokens]
   );
 
   const {
-    data: nonMvxTokensBalances,
-    isLoading: isLoadingNonMvxTokensBalances,
-    isError: isErrorNonMvxTokensBalances
-  } = useGetNonMvxTokensBalancesQuery({
-    tokens: nonMvxTokens ?? [],
+    data: nonDrtTokensBalances,
+    isLoading: isLoadingNonDrtTokensBalances,
+    isError: isErrorNonDrtTokensBalances
+  } = useGetNonDrtTokensBalancesQuery({
+    tokens: nonDrtTokens ?? [],
     chainId: bridgeApiChainId
   });
 
   const {
-    data: mvxTokensBalances,
-    isLoading: isLoadingMvxTokensBalances,
-    isError: isErrorMvxTokensBalances
-  } = useGetMvxTokensBalancesQuery({
-    tokens: mvxTokens ?? [],
-    mvxAddress,
-    apiURL: mvxApiURL
+    data: drtTokensBalances,
+    isLoading: isLoadingDrtTokensBalances,
+    isError: isErrorDrtTokensBalances
+  } = useGetDrtTokensBalancesQuery({
+    tokens: drtTokens ?? [],
+    drtAddress,
+    apiURL: drtApiURL
   });
 
-  const mvxTokensWithBalances = useMemo(() => {
-    return mvxTokens?.map((token) => {
-      const foundToken = mvxTokensBalances?.find(
-        (mvxToken) =>
-          mvxToken.address.toLowerCase() === token.address.toLowerCase()
+  const drtTokensWithBalances = useMemo(() => {
+    return drtTokens?.map((token) => {
+      const foundToken = drtTokensBalances?.find(
+        (drtToken) =>
+          drtToken.address.toLowerCase() === token.address.toLowerCase()
       );
 
       if (!foundToken) {
@@ -94,14 +94,14 @@ export const useFetchTokens = ({
         balance: foundToken.balance.toString()
       };
     });
-  }, [mvxTokens, mvxTokensBalances]);
+  }, [drtTokens, drtTokensBalances]);
 
-  const nonMvxTokensWithBalances = useMemo(() => {
-    return nonMvxTokens?.map((token) => {
-      const foundToken = nonMvxTokensBalances?.find(
-        (nonMvxToken) =>
-          nonMvxToken.address.toLowerCase() === token.address.toLowerCase() &&
-          nonMvxToken.chainId.toLowerCase() === token.chainId.toLowerCase()
+  const nonDrtTokensWithBalances = useMemo(() => {
+    return nonDrtTokens?.map((token) => {
+      const foundToken = nonDrtTokensBalances?.find(
+        (nonDrtToken) =>
+          nonDrtToken.address.toLowerCase() === token.address.toLowerCase() &&
+          nonDrtToken.chainId.toLowerCase() === token.chainId.toLowerCase()
       );
 
       if (!foundToken) {
@@ -116,13 +116,13 @@ export const useFetchTokens = ({
         balance: foundToken.balance.toString()
       };
     });
-  }, [nonMvxTokens, nonMvxTokensBalances]);
+  }, [nonDrtTokens, nonDrtTokensBalances]);
 
   useEffect(() => {
-    if (mvxAddress) {
-      invalidateMvxTokensBalancesQuery();
+    if (drtAddress) {
+      invalidateDrtTokensBalancesQuery();
     }
-  }, [refetchTrigger, mvxAddress, invalidateMvxTokensBalancesQuery]);
+  }, [refetchTrigger, drtAddress, invalidateDrtTokensBalancesQuery]);
 
   useEffect(() => {
     if (!account.address) {
@@ -140,12 +140,12 @@ export const useFetchTokens = ({
   return {
     isTokensLoading,
     isTokensError,
-    isLoadingEvmTokensBalances: isLoadingNonMvxTokensBalances,
-    isErrorEvmTokensBalances: isErrorNonMvxTokensBalances,
-    evmTokensWithBalances: nonMvxTokensWithBalances,
-    isLoadingMvxTokensBalances,
-    isErrorMvxTokensBalances,
-    mvxTokensWithBalances,
+    isLoadingEvmTokensBalances: isLoadingNonDrtTokensBalances,
+    isErrorEvmTokensBalances: isErrorNonDrtTokensBalances,
+    evmTokensWithBalances: nonDrtTokensWithBalances,
+    isLoadingDrtTokensBalances,
+    isErrorDrtTokensBalances,
+    drtTokensWithBalances,
     tokens
   };
 };

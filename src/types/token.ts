@@ -4,7 +4,7 @@ export type TokenType = TokenDTO & {
   balance?: string;
 };
 
-export type MvxTokenType = {
+export type DrtTokenType = {
   identifier: string;
   ticker?: string;
   name: string;

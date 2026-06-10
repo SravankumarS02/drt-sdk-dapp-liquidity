@@ -3,9 +3,9 @@ import { decodeLoginToken } from '../decodeLoginToken';
 describe('decodeLoginToken', () => {
   it('decodes a valid login token', () => {
     const token =
-      'aHR0cHM6Ly9kZXZuZXQudGVtcGxhdGUtZGFwcC5tdWx0aXZlcnN4LmNvbQ.ef76b4c76ef6e13a6390767fc78a88ca4bbb5918a2b9ddc44942927693650651.86400.eyJ0aW1lc3RhbXAiOjE3MzM0ODk0MDB9';
+      'aHR0cHM6Ly9kZXZuZXQudGVtcGxhdGUtZGFwcC5kaGFyaXRyaS5vcmc.ef76b4c76ef6e13a6390767fc78a88ca4bbb5918a2b9ddc44942927693650651.86400.eyJ0aW1lc3RhbXAiOjE3MzM0ODk0MDB9';
     const expectedPayload = {
-      origin: 'https://devnet.template-dapp.multiversx.com',
+      origin: 'https://devnet.template-dapp.dharitri.org',
       blockHash:
         'ef76b4c76ef6e13a6390767fc78a88ca4bbb5918a2b9ddc44942927693650651',
       ttl: 86400,

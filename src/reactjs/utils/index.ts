@@ -5,7 +5,7 @@ export * from './getCompletePathname';
 export * from './getInitialTokens';
 export * from './hasEnoughFunds';
 export * from './isStringFloat';
-export * from './mxClsx';
+export * from './drtClsx';
 export * from './pipe';
 export * from './removeCommas';
 export * from './roundAmount';

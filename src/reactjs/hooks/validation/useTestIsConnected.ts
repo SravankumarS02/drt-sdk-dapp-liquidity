@@ -1,23 +1,23 @@
 import { useCallback } from 'react';
 import { TestContext } from 'yup';
-import { getMvxChainId } from '../../../helpers/getMvxChainId';
+import { getDrtChainId } from '../../../helpers/getDrtChainId';
 import { TokenType } from '../../../types/token';
 import { useAccount } from '../useAccount';
 
 export const useTestIsConnected = ({
-  isMvxConnected
+  isDrtConnected
 }: {
-  isMvxConnected: boolean;
+  isDrtConnected: boolean;
 }) => {
   const { address } = useAccount();
 
   return useCallback(
     <T extends string | undefined>(_value: T, context: TestContext) => {
       const firstToken = context.parent.firstToken as TokenType | undefined;
-      const mvxChainId = getMvxChainId();
-      const isFromMvxChain = firstToken?.chainId === mvxChainId;
+      const drtChainId = getDrtChainId();
+      const isFromDrtChain = firstToken?.chainId === drtChainId;
 
-      const isConnected = isFromMvxChain ? isMvxConnected : Boolean(address);
+      const isConnected = isFromDrtChain ? isDrtConnected : Boolean(address);
 
       if (isConnected) {
         return true;
@@ -28,6 +28,6 @@ export const useTestIsConnected = ({
         path: context.path
       });
     },
-    [address, isMvxConnected]
+    [address, isDrtConnected]
   );
 };

@@ -1,5 +1,5 @@
 export enum ProviderType {
-  MultiversxBridge = 'multiversxBridge',
+  DharitriBridge = 'dharitriBridge',
   XMoney = 'xmoney',
   None = 'none'
 }

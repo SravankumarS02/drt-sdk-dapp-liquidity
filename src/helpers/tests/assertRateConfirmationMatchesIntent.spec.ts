@@ -59,10 +59,10 @@ describe('assertRateConfirmationMatchesIntent', () => {
     ).not.toThrow();
   });
 
-  it('throws RateConfirmationMismatchError when MvX sender field does not match', () => {
-    const tx = makeTransaction({ account: '0xSender', sender: 'erd1attacker' });
-    const mvxIntent = { fromChainId: '1', sender: 'erd1legit' };
-    expect(() => assertRateConfirmationMatchesIntent(mvxIntent, [tx])).toThrow(
+  it('throws RateConfirmationMismatchError when DrT sender field does not match', () => {
+    const tx = makeTransaction({ account: '0xSender', sender: 'drt1attacker' });
+    const drtIntent = { fromChainId: '1', sender: 'drt1legit' };
+    expect(() => assertRateConfirmationMatchesIntent(drtIntent, [tx])).toThrow(
       RateConfirmationMismatchError
     );
   });

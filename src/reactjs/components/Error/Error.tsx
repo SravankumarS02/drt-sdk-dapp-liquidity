@@ -3,8 +3,8 @@ import { faRefresh } from '@fortawesome/free-solid-svg-icons/faRefresh';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { ReactNode } from 'react';
 import { safeWindow } from '../../constants';
-import { mxClsx } from '../../utils';
-import { MxButton, MxCard } from '../base';
+import { drtClsx } from '../../utils';
+import { DrtButton, DrtCard } from '../base';
 
 export const Error = ({
   error,
@@ -18,8 +18,8 @@ export const Error = ({
   };
 
   return (
-    <MxCard
-      className={mxClsx(
+    <DrtCard
+      className={drtClsx(
         'liq-flex liq-flex-col liq-items-center liq-justify-center liq-gap-8 liq-px-8 liq-py-14',
         className
       )}
@@ -41,14 +41,14 @@ export const Error = ({
         )}
       </div>
 
-      <MxButton
+      <DrtButton
         variant="neutral-700"
         className="liq-flex liq-items-center liq-gap-3"
         onClick={handleRetryClick}
       >
         <FontAwesomeIcon icon={faRefresh} />
         <span className="liq-font-medium liq-text-white">Retry</span>
-      </MxButton>
-    </MxCard>
+      </DrtButton>
+    </DrtCard>
   );
 };

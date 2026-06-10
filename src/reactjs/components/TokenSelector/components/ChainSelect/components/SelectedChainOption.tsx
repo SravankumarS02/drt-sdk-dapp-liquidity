@@ -1,5 +1,5 @@
 import { components, type SingleValueProps } from 'react-select';
-import { mxClsx } from 'reactjs/utils';
+import { drtClsx } from 'reactjs/utils';
 import { safeImageUrl } from '../../../../../../helpers/safeImageUrl';
 import AllNetworks from '../../../../../assets/all-networks.svg';
 import {
@@ -31,7 +31,7 @@ export const SelectedChainOption = ({
             )}
             alt={''}
             loading="lazy"
-            className={mxClsx('liq-h-full liq-w-full', {
+            className={drtClsx('liq-h-full liq-w-full', {
               'liq-rounded-lg': chain?.id !== ALL_NETWORK_ID
             })}
           />

@@ -3,7 +3,7 @@ import { faCopy } from '@fortawesome/free-solid-svg-icons/faCopy';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import React from 'react';
 import { copyTextToClipboard } from './utils';
-import { MxButton } from '../base/MxButton';
+import { DrtButton } from '../base/DrtButton';
 
 interface CopyButtonType {
   text: string;
@@ -40,7 +40,7 @@ export const CopyButton = ({
   };
 
   return (
-    <MxButton
+    <DrtButton
       btnSize="sm"
       className={className}
       variant="link-neutral-500"
@@ -52,6 +52,6 @@ export const CopyButton = ({
       ) : (
         <FontAwesomeIcon icon={faCheck} />
       )}
-    </MxButton>
+    </DrtButton>
   );
 };

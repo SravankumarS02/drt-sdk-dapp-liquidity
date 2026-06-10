@@ -28,21 +28,21 @@ describe('isValidAddressForChainType', () => {
     });
   });
 
-  describe('MVX', () => {
-    it('accepts a valid erd1 address', () => {
+  describe('DRT', () => {
+    it('accepts a valid drt1 address', () => {
       expect(
         isValidAddressForChainType(
-          'erd1spyavw0956vq68xj8y4tenjpq2wd5a9p2c6j8gsz7ztyrnpxrruqzu66jx',
-          ChainType.mvx
+          'drt1spyavw0956vq68xj8y4tenjpq2wd5a9p2c6j8gsz7ztyrnpxrruqlqde3c',
+          ChainType.drt
         )
       ).toBe(true);
     });
 
-    it('rejects an EVM address for MVX', () => {
+    it('rejects an EVM address for DRT', () => {
       expect(
         isValidAddressForChainType(
           '0x71C7656EC7ab88b098defB751B7401B5f6d8976F',
-          ChainType.mvx
+          ChainType.drt
         )
       ).toBe(false);
     });
@@ -148,11 +148,11 @@ describe('isValidAddressForChainType', () => {
       ).toBe(false);
     });
 
-    it('rejects MultiversX dead address', () => {
+    it('rejects DharitrI dead address', () => {
       expect(
         isValidAddressForChainType(
-          'erd1deaddeaddeaddeaddeaddeaddeaddeaddeaddeaddeaddeaddeaqtv0gag',
-          ChainType.mvx
+          'drt1deaddeaddeaddeaddeaddeaddeaddeaddeaddeaddeaddeaddeaqksct7k',
+          ChainType.drt
         )
       ).toBe(false);
     });

@@ -2,7 +2,7 @@ import Base from '../assets/base.svg';
 import Bsc from '../assets/bsc.svg';
 import Default from '../assets/default.svg';
 import Ethereum from '../assets/ethereum.svg';
-import MultiversX from '../assets/msx.svg';
+import DharitrI from '../assets/msx.svg';
 import Polygon from '../assets/polygon.svg';
 import Sui from '../assets/sui.svg';
 
@@ -10,13 +10,13 @@ export enum ChainName {
   ethereum = 'Ethereum',
   bsc = 'Binance BSC',
   polygon = 'Polygon',
-  msx = 'MultiversX',
+  msx = 'DharitrI',
   sui = 'Sui'
 }
 
 const msx = {
-  msx: MultiversX,
-  MultiversX
+  msx: DharitrI,
+  DharitrI
 };
 
 const ethereum = {

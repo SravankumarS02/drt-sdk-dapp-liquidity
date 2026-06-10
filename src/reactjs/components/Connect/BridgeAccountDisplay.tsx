@@ -8,7 +8,7 @@ import { ChainType } from '../../../types/chainType';
 import { useAccount } from '../../hooks/useAccount';
 import { useNamespaceAddress } from '../../hooks/useNamespaceAddress';
 import { useSuiConnect } from '../../hooks/useSuiConnect';
-import { MxLink } from '../base';
+import { DrtLink } from '../base';
 import { CopyButton } from '../CopyButton';
 import { TrimAddress } from '../TrimAddress';
 
@@ -64,7 +64,7 @@ export const BridgeAccountDisplay = ({
         <span className="liq-ml-[-5px]">:</span>
         <div className="liq-flex liq-items-center liq-justify-between">
           <div className="liq-flex liq-max-w-[10rem] liq-items-center liq-gap-1">
-            <MxLink
+            <DrtLink
               to={`${activeChain?.blockExplorerUrls?.[0]}/address/${displayAddress}`}
               target="_blank"
               showExternalIcon={false}
@@ -76,7 +76,7 @@ export const BridgeAccountDisplay = ({
                   data-testid="evm-address"
                 />
               </div>
-            </MxLink>
+            </DrtLink>
             <CopyButton
               text={displayAddress}
               className="liq-text-sm"

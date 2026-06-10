@@ -10,7 +10,7 @@ const VALID_PARAMS = {
   fromChainId: '1',
   toChainId: '44',
   sender: '0x71C7656EC7ab88b098defB751B7401B5f6d8976F',
-  receiver: 'erd1spyavw0956vq68xj8y4tenjpq2wd5a9p2c6j8gsz7ztyrnpxrruqzu66jx'
+  receiver: 'drt1spyavw0956vq68xj8y4tenjpq2wd5a9p2c6j8gsz7ztyrnpxrruqlqde3c'
 };
 
 describe('assertConfirmRateData', () => {

@@ -4,7 +4,7 @@ import { useCallback, useMemo } from 'react';
 import { safeImageUrl } from '../../../../helpers/safeImageUrl';
 import { TokenType } from '../../../../types/token';
 import DefaultIcon from '../../../assets/default.svg';
-import { mxClsx } from '../../../utils/mxClsx';
+import { drtClsx } from '../../../utils/drtClsx';
 
 export type TokenIconSize =
   | 'xs'
@@ -54,7 +54,7 @@ export const TokenIcon = ({
 
   return (
     <div
-      className={mxClsx(
+      className={drtClsx(
         'liq-flex-shrink-0 liq-overflow-hidden liq-rounded-full',
         {
           'liq-h-4 liq-w-4': size === 'xs',
@@ -73,7 +73,7 @@ export const TokenIcon = ({
       <>
         {IconComponent ? (
           <div
-            className={mxClsx(
+            className={drtClsx(
               {
                 'liq-h-4 liq-w-4': size === 'xs',
                 'liq-h-5 liq-w-5': size === '2xs',

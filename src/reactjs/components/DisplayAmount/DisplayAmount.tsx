@@ -8,9 +8,9 @@ import { truncateAmount } from './utils';
 import { formatAmount } from '../../utils/formatAmount';
 import { getCleanStringAmount } from '../../utils/getCleanStringAmount';
 import { isStringFloat } from '../../utils/isStringFloat';
-import { mxClsx } from '../../utils/mxClsx';
+import { drtClsx } from '../../utils/drtClsx';
 import { roundAmount } from '../../utils/roundAmount';
-import { MxTooltip } from '../base/MxTooltip';
+import { DrtTooltip } from '../base/DrtTooltip';
 
 export interface DisplayAmountProps extends HTMLProps<HTMLSpanElement> {
   sufix?: string;
@@ -64,7 +64,7 @@ export const DisplayAmount = ({
 
   if (!isValidStringAmount || isZero) {
     return (
-      <span {...rest} className={mxClsx(className)}>
+      <span {...rest} className={drtClsx(className)}>
         {prefix}
         {amount}
         {sufix}
@@ -105,10 +105,10 @@ export const DisplayAmount = ({
     const prefixWhenTooltip = prefix.includes('<') ? prefix : '< ';
 
     return (
-      <MxTooltip
+      <DrtTooltip
         placement={tooltipPlacement}
         buttonText={
-          <span {...rest} className={mxClsx('liq-max-w-fit', className)}>
+          <span {...rest} className={drtClsx('liq-max-w-fit', className)}>
             {prefixWhenTooltip}
             {tooltipThreshold}
             {sufix}
@@ -117,7 +117,7 @@ export const DisplayAmount = ({
         hideTooltip={!shouldShowTooltip}
       >
         {formattedAmount}
-      </MxTooltip>
+      </DrtTooltip>
     );
   }
 
@@ -126,7 +126,7 @@ export const DisplayAmount = ({
     : formattedAmount;
 
   return (
-    <span {...rest} className={mxClsx(className)}>
+    <span {...rest} className={drtClsx(className)}>
       {prefix}
       {shouldAnimate && !shouldTruncate ? (
         <AnimateNumber {...rest} amount={formattedAmount} />

@@ -1,4 +1,4 @@
-import { parseAmount } from '@multiversx/sdk-dapp-utils/out/helpers/parseAmount';
+import { parseAmount } from '@sravankumar02/sdk-dapp-utils/out/helpers/parseAmount';
 import BigNumber from 'bignumber.js';
 import { testNumber } from './testNumber';
 

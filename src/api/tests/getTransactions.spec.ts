@@ -20,11 +20,11 @@ describe('getTransactions', () => {
       sender: '0x1009c2f59e03c383ca8f2766cfe305a1e79f4c8d',
       status: 'success',
       receiver:
-        'erd1sp0aaszznqnuvyvkmxkv2ultcvlf637c093sfc26dszks60jdqsqy2knqu',
+        'drt1sp0aaszznqnuvyvkmxkv2ultcvlf637c093sfc26dszks60jdqsqekpsrz',
       txHash:
         '0xe7e706c1793d06a252a3f040f07732989e4a6466d804cae17105c09818bc2994',
       fee: '0',
-      provider: ProviderType.MultiversxBridge
+      provider: ProviderType.DharitriBridge
     }
   ];
 
@@ -56,10 +56,10 @@ describe('getTransactions', () => {
       url,
       address: '0x123',
       sender: '0xABC',
-      provider: ProviderType.MultiversxBridge,
+      provider: ProviderType.DharitriBridge,
       status: 'success',
       tokenIn: '0xTOKEN',
-      tokenOut: 'WEGLD-123456',
+      tokenOut: 'WREWA-123456',
       nativeAuthToken: ''
     });
 
@@ -72,7 +72,7 @@ describe('getTransactions', () => {
       url,
       address: '0x123',
       sender: '',
-      provider: ProviderType.MultiversxBridge,
+      provider: ProviderType.DharitriBridge,
       status: '',
       tokenIn: '0xTOKEN',
       tokenOut: '',

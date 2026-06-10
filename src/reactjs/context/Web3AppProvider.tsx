@@ -1,4 +1,4 @@
-import { IPlainTransactionObject } from '@multiversx/sdk-core/out';
+import { IPlainTransactionObject } from '@sravankumar02/sdk-core/out';
 import { AppKit } from '@reown/appkit/react';
 import { AppKitNetwork } from '@reown/appkit-common';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
@@ -16,12 +16,12 @@ export type Web3AppContextProps = {
   nativeAuthToken: string;
   bridgeOnly?: boolean;
   reconnectOnMount?: boolean;
-  signMvxTransactions?: (transactions: IPlainTransactionObject[]) => Promise<{
+  signDrtTransactions?: (transactions: IPlainTransactionObject[]) => Promise<{
     error?: string;
     batchId?: string;
   }>;
-  latestMvxTransactionHash?: string;
-  resetMvxTransactionHash?: () => void;
+  latestDrtTransactionHash?: string;
+  resetDrtTransactionHash?: () => void;
 };
 
 export const Web3AppContext = createContext<Web3AppContextProps | undefined>(
@@ -41,9 +41,9 @@ export function Web3AppProvider({
   nativeAuthToken,
   bridgeOnly = false,
   reconnectOnMount = true,
-  signMvxTransactions,
-  latestMvxTransactionHash,
-  resetMvxTransactionHash
+  signDrtTransactions,
+  latestDrtTransactionHash,
+  resetDrtTransactionHash
 }: PropsWithChildren<Web3AppProviderType>) {
   const [queryClient] = useState(() => new QueryClient());
 
@@ -59,11 +59,11 @@ export function Web3AppProvider({
       supportedChains,
       nativeAuthToken,
       bridgeOnly,
-      signMvxTransactions,
-      latestMvxTransactionHash,
-      resetMvxTransactionHash
+      signDrtTransactions,
+      latestDrtTransactionHash,
+      resetDrtTransactionHash
     };
-  }, [config, appKit, options, nativeAuthToken, signMvxTransactions]);
+  }, [config, appKit, options, nativeAuthToken, signDrtTransactions]);
 
   return (
     <Web3AppContext.Provider value={value}>

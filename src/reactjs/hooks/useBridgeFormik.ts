@@ -49,7 +49,7 @@ export const useBridgeFormik = ({
   setForceRefetchRate,
   rate,
   onSubmit,
-  isMvxConnected,
+  isDrtConnected,
   senderChainType,
   receiverChainType
 }: {
@@ -61,7 +61,7 @@ export const useBridgeFormik = ({
   toChainId?: string;
   firstToken?: TokenType;
   secondToken?: TokenType;
-  isMvxConnected: boolean;
+  isDrtConnected: boolean;
   senderChainType?: ChainType;
   receiverChainType?: ChainType;
   setForceRefetchRate?: (value: (previous: number) => number) => void;
@@ -187,7 +187,7 @@ export const useBridgeFormik = ({
   const formik = useFormik({
     initialValues,
     validationSchema: object<TradeFormikValuesType>().shape({
-      [BridgeFormikValuesEnum.firstAmount]: useAmountSchema({ isMvxConnected }),
+      [BridgeFormikValuesEnum.firstAmount]: useAmountSchema({ isDrtConnected }),
       [BridgeFormikValuesEnum.firstToken]: object().required(),
       [BridgeFormikValuesEnum.secondAmount]: useSecondAmountSchema(),
       [BridgeFormikValuesEnum.secondToken]: object().required(),
